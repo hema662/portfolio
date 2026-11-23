@@ -35,19 +35,20 @@ html {
 } */
 
 :root {
-   --primary-color: black;
-    --background-color: black;
-    --text-color: #fff;
-    --card-color: #ffffff0b;
-    --second-text-color: black;
     --accent-color: rgb(26, 77, 159);
-    --transition: all ease 0.3s;
-    --second-transition: all ease 0.5s;
+    --background-color: black;
+    --background-image: linear-gradient(150deg, rgb(8, 16, 27),rgb(0, 0, 0));
+    --border: #808080 1px solid;
     --box-shadow: rgb(25, 68, 137) 0px 0px 25px 0px;
-    --second-box-shadow: rgb(220, 220, 220) 0px 0px 10px 0px;
+    --card-color: linear-gradient(30deg, #0e1729,#080e18);
     --cards-margin-bottom: 30px;
+    --font-weight: 300;
+    --primary-color: black;
+    --second-transition: all ease 0.5s;
+    --second-box-shadow: rgb(220, 220, 220) 0px 0px 10px 0px;
+    --text-color: #fff;
+    --transition: all ease 0.3s;
     --text-shadow: var(--accent-color) 10px 0px 40px;
-    --border: var(--accent-color) 1px solid;
 }
 /* frash */
 
@@ -119,11 +120,15 @@ header {
     justify-content: space-between;
     align-items: center;
     height: 75px;
-    background-color: transparent;
-    position: absolute;
-    width: 100%;
+    background-image: #ffffff1e;
+    position: fixed;
+    top: 20px;
+    right: 80px;
+    left: 80px;
     z-index: 999;
-    border-bottom: #ccc 1px solid;
+    border: 1px #a7a7a7 solid;
+    border-radius: 50px;
+    backdrop-filter: blur(20px);
 }
 header .logo {
     margin-left: 50px;
@@ -152,11 +157,11 @@ header .navbar nav ul li:last-child a {
     border-radius: 10px;
 }
 header .navbar nav ul li a {
-    text-transform: uppercase;
+    text-transform: capitalize;
     text-decoration: none;
     color: var(--text-color);
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: var(--font-weight);
     transition: var(--second-transition);
     display: block;
     width: 100%;
@@ -229,11 +234,13 @@ header .navbar nav ul li:last-child a:hover {
     margin-top: 7%;
 }
 .home-container .home-text h1 {
-    font-size: 40px;
+    font-size: 45px;
     padding-bottom: 15px;
+    font-style: italic;
     animation: text 1s; 
     text-shadow: var(--text-shadow);
     text-transform: capitalize;
+    font-weight: 500;
 }
 .home-container .home-text h1 span {
     color: var(--accent-color);
@@ -258,7 +265,7 @@ header .navbar nav ul li:last-child a:hover {
     border: var(--accent-color) 1px solid;
     padding: 10px 15px;
     border-radius: 10px;
-    transition: var(--second-transition);
+    transition: var(--transition);
     box-shadow: var(--box-shadow);
     text-transform: capitalize;
 }
@@ -343,9 +350,12 @@ header .navbar nav ul li:last-child a:hover {
 .about-container .about-text {
     text-align: center;
     font-size: 28px;
-    opacity: 0.6;
+    opacity: 0.8;
     padding-bottom: 75px;
     text-transform: capitalize;
+}
+.about-container .about-text h2 {
+    font-weight: var(--font-weight);
 }
 .about-container .about-box {
     display: flex;
@@ -359,7 +369,7 @@ header .navbar nav ul li:last-child a:hover {
 .about-container .about-box .about-why .card-why,
 .about-container .about-box .about-why .card-what,
 .about-container .about-box .about-why .card-goal {
-    background-color: var(--card-color);
+    background-image: var(--background-image);
     padding: 20px;
     border: var(--border);
     border-radius: 7px;
@@ -391,7 +401,7 @@ header .navbar nav ul li:last-child a:hover {
     text-transform: capitalize;
 }
 .about-container .about-box .about-why .me .card {
-    border: var(--accent-color) 1px solid;
+    border: var(--border);
     padding: 5%;
     display: flex;
     flex-direction: column;
@@ -401,6 +411,7 @@ header .navbar nav ul li:last-child a:hover {
     height: auto;
     align-items: center;
     transition: var(--transition);
+    background-image: var(--background-image);
 }
 .about-container .about-box .about-why .me .card:hover {
     transform: scale(1.05);
@@ -483,7 +494,10 @@ header .navbar nav ul li:last-child a:hover {
     text-align: center;
     margin-bottom: 75px;
     font-size: 28px;
-    opacity: 0.6;
+    opacity: 0.8;
+}
+.skills-container .skills-text h2 {
+    font-weight: var(--font-weight);
 }
 .skills-container .skills-box {
     display: flex;
@@ -497,8 +511,9 @@ header .navbar nav ul li:last-child a:hover {
     height: 60px;
 }
 .skills-container .skills-box .card {
+    background-image: var(--background-image);
     border: var(--border);
-    border-radius: 7px;
+    border-radius: 10px;
     box-shadow: var(--box-shadow);
     width: 150px;
     padding: 10px;
@@ -510,7 +525,7 @@ header .navbar nav ul li:last-child a:hover {
     transition: var(--transition);
 }
 .skills-container .skills-box .card:hover {
-    transform: scale(1.1);
+    transform: scale(1.03);
 }
 
 /* projects-section */
@@ -525,6 +540,9 @@ header .navbar nav ul li:last-child a:hover {
     opacity: 0.8;
     padding-bottom: 75px;
 }
+.projects-container .projects-text h2 {
+    font-weight: var(--font-weight);
+}
 .projects-container .projects-box {
     display: flex;
     flex-wrap: wrap;
@@ -532,41 +550,44 @@ header .navbar nav ul li:last-child a:hover {
     gap: 3%;
 }
 .projects-container .projects-box .project-card {
-    background-color: var(--card-color);
+    background-image: var(--card-color);
     border: var(--border);
-    border-radius: 7px;
+    border-radius: 20px;
     box-shadow: var(--box-shadow);
     transition: var(--transition);
     width: calc(97% / 2);
-    height: 400px;
+    height: 600px;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: space-between;
     overflow: hidden;
-    position: relative;
 }
 .projects-container .projects-box .project-card:hover {
-    transform: scale(1.04);
+    transform: scale(1.02);
 }
 .projects-container .projects-box .project-card .top {
     width: 100%;
-    height: 100%;
+    height: 80%;
+    overflow: hidden;
+    padding: 20px;
 }
 .projects-container .projects-box .project-card .top img {
     height: 100%;
+    width: 100%;
     object-fit: cover;
     z-index: 1;
-    position: absolute;
     filter: brightness(40%);
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
+    border-radius: 10px;
+}
+.projects-container .projects-box .project-card:last-of-type {
+    padding: 20px;
 }
 .projects-container .projects-box .project-card:last-of-type .top {
     background-color: #ccc;
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 10px;
 }
 .projects-container .projects-box .project-card:last-of-type .top span {
     font-weight: bold;
@@ -580,18 +601,30 @@ header .navbar nav ul li:last-child a:hover {
     padding: 15px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
     z-index: 6;
-    position: absolute;
-    bottom: 20px;
 }
 .projects-container .projects-box .project-card .bottom h3 {
     text-transform: capitalize;
 }
 .projects-container .projects-box .project-card .bottom p {
-    font-weight: bold;
+    font-weight: 300;
     opacity: 0.9;
     padding: 10px 0px;
     flex-grow: 2;
+}
+.projects-container .projects-box .project-card .bottom .lang {
+    display: flex;
+    gap: 15px;
+}
+.projects-container .projects-box .project-card .bottom .lang span {
+    display: inline-block;
+    border: var(--border);
+    border-radius: 10px;
+    padding: 5px 10px;
+    background-color: #101622;
+    text-transform: capitalize;
 }
 .projects-container .projects-box .project-card .bottom .button {
     margin-bottom: 15px;
@@ -600,8 +633,7 @@ header .navbar nav ul li:last-child a:hover {
 .projects-container .projects-box .project-card .bottom a {
     text-decoration: none;
     color: var(--text-color);
-    background-color: var(--accent-color);
-    border: var(--accent-color) 1px solid;
+    border: var(--border);
     padding: 10px 15px;
     border-radius: 20px;
     transition: var(--second-transition);
@@ -669,13 +701,14 @@ header .navbar nav ul li:last-child a:hover {
 }
 .tip-container .tip-text h2 {
     font-size: 42px;
-    opacity: 0.6;
+    opacity: 0.8;
+    font-weight: var(--font-weight);
     padding-bottom: 20px;
     text-transform: capitalize;
 }
 .tip-container .tip-text p {
     font-size: 18px;
-    font-weight: bold;
+    font-weight: var(--font-weight);
 }
 
 /* contact-section */
