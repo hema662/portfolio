@@ -1,0 +1,57 @@
+name: Build NOVA Windows EXE
+
+on:
+  push:
+    branches:
+      - nova-desktop-build
+    paths:
+      - "nova_desktop/**"
+      - ".github/workflows/build-nova.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: "x64"
+      - name: Install dependencies
+        working-directory: nova_desktop
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+      - name: Verify Python syntax
+        working-directory: nova_desktop
+        run: python -m compileall -q assistant.py
+      - name: Build one-file Windows app
+        working-directory: nova_desktop
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name NOVA
+          --collect-all sounddevice
+          --collect-all keyring
+          --collect-all openai
+          --hidden-import keyring.backends.Windows
+          --hidden-import win32ctypes.pywin32
+          assistant.py
+      - name: Confirm executable exists
+        working-directory: nova_desktop
+        run: |
+          if (!(Test-Path "dist/NOVA.exe")) { throw "NOVA.exe was not produced" }
+          Get-Item "dist/NOVA.exe" | Format-List Name,Length
+      - name: Upload NOVA.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-Windows-EXE
+          path: nova_desktop/dist/NOVA.exe
+          if-no-files-found: error
+          retention-days: 14
